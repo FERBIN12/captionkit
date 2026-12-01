@@ -1,0 +1,31 @@
+# dependencies and caches
+node_modules/
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+# media and model weights never go in git
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.mp3
+*.onnx
+*.bin
+!samples/librispeech-1272-141231.mp3
+
+# eval audio is fetched at eval time
+eval/audio/
+
+# local working notes for the submission (not part of the app)
+video/*.mp4
+video/*.png
+video/*.jpg
+PLAN.md
+STATE.md
+video/

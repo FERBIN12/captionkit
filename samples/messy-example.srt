@@ -1,0 +1,18 @@
+1
+00:00:00,500 --> 00:00:01,000
+Good morning everyone, and welcome back to week three of the course.
+
+2
+00:00:01,000 --> 00:00:09,500
+Today we
+
+3
+00:00:09,200 --> 00:00:11,000
+are going to look at the
+chain rule, which lets us
+differentiate composite functions.
+
+4
+00:00:11,000 --> 00:00:13,500
+Let's start with an example on the
+board.

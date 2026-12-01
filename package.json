@@ -1,0 +1,9 @@
+{
+  "name": "captionkit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Private, in-browser captioning for lecture videos",
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

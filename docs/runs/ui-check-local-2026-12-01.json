@@ -1,0 +1,63 @@
+{
+ "run_at": "2026-12-01T06:33:22-05:00",
+ "base_url": "local http server",
+ "sample": {
+  "audio_sec": 38.69,
+  "asr_ms": 8716.600000023842,
+  "model": "onnx-community/whisper-tiny.en_timestamped",
+  "wall_sec_incl_model_load": 15.4,
+  "wer_vs_librispeech_reference": {
+   "wer": 0.12222222222222222,
+   "errors": 11,
+   "substitutions": 6,
+   "deletions": 3,
+   "insertions": 2,
+   "refWords": 90,
+   "hypWords": 89
+  },
+  "transcript": " sweat-covered Brienne's body trickling into the tight-laying cloth that was the only german he wore. The cud on his chest is still dripping blood. The ache of his overstrained eyes, even the soaring arena around him with thousands of spectators, retrovealities not worth thinking about. His instant panic was followed by a small sharp blow high on his chest. One minute, a voice said, and a time buzzer sounded. A minute is not a very large measure of time, and his body needed every fraction of it."
+ },
+ "checks": {
+  "page loads": {
+   "ok": true,
+   "detail": "CaptionKit: private captions for lecture videos"
+  },
+  "keyboard reaches sample button": {
+   "ok": true,
+   "detail": "['Skip to main content', 'media-file', 'sample-btn', 'model', 'preset', 'caption-file', 'Source and credits', 'Skip to main content\\n\\n  \\n    C']"
+  },
+  "sample transcribed in browser": {
+   "ok": true,
+   "detail": "Done: 10 captions from 39 s of audio in 8.7 s (4.4x real time). Review the flagged rows, then download."
+  },
+  "cues produced": {
+   "ok": true,
+   "detail": "10 cues, word timestamps=True"
+  },
+  "captions on the <track>": {
+   "ok": true,
+   "detail": "{\"mode\": \"showing\", \"cues\": 10, \"active\": \"into the tight -laying cloth\\nthat was the only german he wore.\"}"
+  },
+  "editing a cue re-runs quality checks": {
+   "ok": true,
+   "detail": "['lineLength', 'readingSpeed']"
+  },
+  "WebVTT export": {
+   "ok": true,
+   "detail": "captionkit-sample.vtt"
+  },
+  "SRT export": {
+   "ok": true,
+   "detail": "captionkit-sample.srt"
+  },
+  "existing .srt checked": {
+   "ok": true,
+   "detail": "{\"total\": 4, \"compliant\": 1, \"complianceRate\": 0.25, \"byRule\": {\"empty\": 0, \"timing\": 0, \"overlap\": 1, \"lines\": 1, \"lineLength\": 1, \"minDuration\": 1, \"maxDuration\": 1, \"readingSpeed\": 2, \"weakBreak\": 2}}"
+  },
+  "no page errors": {
+   "ok": true,
+   "detail": ""
+  }
+ },
+ "all_passed": true
+}

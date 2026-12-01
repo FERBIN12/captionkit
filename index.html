@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaptionKit: private captions for lecture videos</title>
+<meta name="description" content="Caption lecture videos in your browser with Whisper. Nothing is uploaded. Check captions against accessibility guidelines and export WebVTT or SRT.">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <p class="logo" aria-label="CaptionKit"><span class="logo-box">Caption<b>Kit</b></span></p>
+    <p class="promise"><span class="dot" aria-hidden="true"></span> Runs on this computer. Your recording is never uploaded.</p>
+  </div>
+  <div class="wrap hero">
+    <h1>Good captions for every lecture, without sending it to anyone.</h1>
+    <p class="lede">Drop a lecture recording. Whisper transcribes it inside your browser, CaptionKit shapes the words into
+      captions that follow reading-speed and line-length guidelines, and you fix anything it flags before exporting.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="panel start" aria-labelledby="start-h">
+    <h2 id="start-h"><span class="step">1</span> Start</h2>
+    <div class="start-grid">
+      <div class="drop" id="drop">
+        <label for="media-file" class="drop-label">
+          <span class="drop-title">Choose a lecture video or audio file</span>
+          <span class="drop-sub">or drag it here. MP4, WebM, MP3, WAV, M4A: anything this browser can play.</span>
+        </label>
+        <input type="file" id="media-file" accept="audio/*,video/*">
+        <button type="button" id="sample-btn" class="btn ghost">Try a 39 second sample clip</button>
+      </div>
+      <div class="options">
+        <label for="model">Speech model</label>
+        <select id="model">
+          <option value="onnx-community/whisper-tiny.en_timestamped">Whisper tiny.en (fast, about 65 MB download)</option>
+          <option value="onnx-community/whisper-base.en_timestamped">Whisper base.en (more accurate, about 140 MB)</option>
+        </select>
+        <label for="preset">Caption guideline</label>
+        <select id="preset"></select>
+        <p class="hint" id="preset-hint"></p>
+        <div class="or"><span>or check captions you already have</span></div>
+        <label for="caption-file" class="btn ghost file-btn">Open a .vtt or .srt file</label>
+        <input type="file" id="caption-file" accept=".vtt,.srt,text/vtt,application/x-subrip" class="visually-hidden">
+      </div>
+    </div>
+    <div class="status" role="status" aria-live="polite" id="status">Pick a file to begin. The model downloads once, then works offline from the browser cache.</div>
+    <progress id="progress" max="1" value="0" hidden aria-label="Model download progress"></progress>
+  </section>
+
+  <section class="panel work" id="work" aria-labelledby="work-h" hidden>
+    <h2 id="work-h"><span class="step">2</span> Review</h2>
+    <div class="work-grid">
+      <div class="player">
+        <video id="video" controls playsinline crossorigin="anonymous"></video>
+        <p class="hint" id="player-hint">Captions show on the preview as you edit. Use "Play from here" on any row to jump to it.</p>
+        <label for="preview-file" class="btn ghost file-btn">Attach a video for preview only (no transcription)</label>
+        <input type="file" id="preview-file" accept="audio/*,video/*" class="visually-hidden">
+      </div>
+      <aside class="report" aria-labelledby="report-h">
+        <h3 id="report-h">Caption Quality</h3>
+        <div class="score"><span id="score-num">0%</span><span id="score-sub">of cues meet every rule</span></div>
+        <ul id="rule-list" class="rule-list"></ul>
+        <div class="filter">
+          <input type="checkbox" id="only-issues"><label for="only-issues">Show only cues with problems</label>
+        </div>
+      </aside>
+    </div>
+
+    <div class="table-tools">
+      <button type="button" class="btn" id="resegment" title="Rebuild cues from the transcribed words with the chosen guideline">Re-segment with guideline</button>
+      <button type="button" class="btn primary" id="export-vtt">Download WebVTT</button>
+      <button type="button" class="btn primary" id="export-srt">Download SRT</button>
+    </div>
+    <div class="table-wrap">
+      <table id="cue-table">
+        <caption class="visually-hidden">Captions. Edit the start, end, or text of any cue.</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Text</th><th scope="col">Chars/s</th><th scope="col">Problems</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel about" aria-labelledby="about-h">
+    <h2 id="about-h">How it works</h2>
+    <ol class="how">
+      <li><b>Transcribe locally.</b> Whisper (OpenAI, MIT license) runs through transformers.js and ONNX Runtime Web in a background worker. Word timestamps come from the model's cross-attention.</li>
+      <li><b>Segment.</b> Words become cues of at most 2 lines, broken at sentence ends, commas, and pauses instead of mid-phrase, then timed to stay readable.</li>
+      <li><b>Check.</b> Every cue is tested for line count, line length, time on screen, reading speed, overlap, and weak line breaks.</li>
+    </ol>
+    <p class="hint">Limits: Whisper makes mistakes, especially with names, numbers, technical terms, accents, and noisy rooms. Always read the captions before publishing. English models only.</p>
+  </section>
+</main>
+<footer class="wrap foot">
+  <p>CaptionKit is open source (MIT). Speech model: Whisper by OpenAI (MIT) via transformers.js (Apache-2.0). Sample audio: LibriSpeech (CC BY 4.0). <a href="https://github.com/FERBIN12/captionkit">Source and credits</a>.</p>
+</footer>
+</body>
+</html>

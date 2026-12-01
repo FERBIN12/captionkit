@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CaptionKit eval harness</title>
+<p id="status">idle</p>
+<script type="module">
+// Eval harness: drives the SAME worker.js and lib/ modules the app uses.
+import { decodeToMono16k } from '../lib/audio.js';
+const worker = new Worker('../worker.js', { type: 'module' });
+let pending = null;
+worker.onmessage = ({ data }) => { if (data.type !== 'progress' && pending) { const p = pending; pending = null; p(data); } };
+const call = (msg, transfer) => new Promise((res) => { pending = res; worker.postMessage(msg, transfer || []); });
+window.ck = {
+  async load(model, device = 'wasm') { return call({ type: 'load', model, device }); },
+  async transcribeUrl(url) {
+    const buf = await (await fetch(url)).arrayBuffer();
+    const audio = await decodeToMono16k(buf);
+    const r = await call({ type: 'run', id: url, audio }, []);
+    return { ...r, audioSec: audio.length / 16000 };
+  },
+  async transcribeConcat(urls, gapSec = 0.6) {
+    const parts = [];
+    for (const u of urls) parts.push(await decodeToMono16k(await (await fetch(u)).arrayBuffer()));
+    const gap = new Float32Array(Math.round(gapSec * 16000));
+    const total = parts.reduce((n, p) => n + p.length + gap.length, 0);
+    const audio = new Float32Array(total);
+    let o = 0; const offsets = [];
+    for (const p of parts) { offsets.push(o / 16000); audio.set(p, o); o += p.length + gap.length; }
+    const r = await call({ type: 'run', id: 'concat', audio });
+    return { ...r, audioSec: total / 16000, offsets };
+  },
+};
+document.getElementById('status').textContent = 'ready';
+</script>
