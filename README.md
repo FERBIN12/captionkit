@@ -96,7 +96,7 @@ All presets, CaptionKit vs the better naive baseline (per clip / long-form 221 s
 
 Most naive-baseline failures are lines over the length limit; CaptionKit's remaining failures are listed below. Weak line breaks are counted separately as advice and are not in these rates.
 
-End-to-end app check (`eval/ui_check.py`, real UI in headless Chromium, run locally and against the live GitHub Pages site): keyboard reaches the controls, the 38.7 s sample transcribes (8.8 s with tiny.en, 4.4x real time; WER 12.2% vs its LibriSpeech reference), all cues appear on the `<track>`, an edit re-runs the checks, both exports contain one entry per cue, an existing .srt is checked and reflowed, no page errors, and no network request carries a body. Results: `docs/runs/ui-check-*.json`.
+End-to-end app check (`eval/ui_check.py`, real UI in headless Chromium, run locally and against the live GitHub Pages site): keyboard reaches the controls, the 38.7 s sample transcribes with tiny.en (8.8 s locally, 7.3 s on the live site, about 4 to 5x real time; WER 12.2% vs its LibriSpeech reference), all cues appear on the `<track>`, an edit re-runs the checks, both exports contain one entry per cue, an existing .srt is checked and reflowed, and there are no page errors. On the live site the check also logged every network request: only GET requests without a body, to ferbin12.github.io, cdn.jsdelivr.net and the Hugging Face Hub (huggingface.co and its CDN), so the audio stayed in the browser. Results: `docs/runs/ui-check-*.json`.
 
 ### Failure cases we found (honest list)
 
