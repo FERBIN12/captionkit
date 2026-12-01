@@ -1,11 +1,11 @@
 {
- "run_at": "2026-12-01T06:33:22-05:00",
+ "run_at": "2026-12-01T06:39:56-05:00",
  "base_url": "local http server",
  "sample": {
   "audio_sec": 38.69,
-  "asr_ms": 8716.600000023842,
+  "asr_ms": 8799.700000047684,
   "model": "onnx-community/whisper-tiny.en_timestamped",
-  "wall_sec_incl_model_load": 15.4,
+  "wall_sec_incl_model_load_and_ui": 15.4,
   "wer_vs_librispeech_reference": {
    "wer": 0.12222222222222222,
    "errors": 11,
@@ -28,7 +28,7 @@
   },
   "sample transcribed in browser": {
    "ok": true,
-   "detail": "Done: 10 captions from 39 s of audio in 8.7 s (4.4x real time). Review the flagged rows, then download."
+   "detail": "Done: 10 captions from 39 s of audio in 8.8 s (4.4x real time). Review the flagged rows, then download."
   },
   "cues produced": {
    "ok": true,
@@ -36,7 +36,7 @@
   },
   "captions on the <track>": {
    "ok": true,
-   "detail": "{\"mode\": \"showing\", \"cues\": 10, \"active\": \"into the tight -laying cloth\\nthat was the only german he wore.\"}"
+   "detail": "{\"mode\": \"showing\", \"cues\": 10, \"active\": \"into the tight-laying cloth\\nthat was the only german he wore.\"}"
   },
   "editing a cue re-runs quality checks": {
    "ok": true,
@@ -53,6 +53,10 @@
   "existing .srt checked": {
    "ok": true,
    "detail": "{\"total\": 4, \"compliant\": 1, \"complianceRate\": 0.25, \"byRule\": {\"empty\": 0, \"timing\": 0, \"overlap\": 1, \"lines\": 1, \"lineLength\": 1, \"minDuration\": 1, \"maxDuration\": 1, \"readingSpeed\": 2, \"weakBreak\": 2}}"
+  },
+  "reflow improves imported captions": {
+   "ok": true,
+   "detail": "1/4 -> 3/5"
   },
   "no page errors": {
    "ok": true,

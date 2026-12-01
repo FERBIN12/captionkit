@@ -34,8 +34,9 @@ with sync_playwright() as p:
                                                env=dict(os.environ, DISPLAY=":99"), viewport={"width": 1440, "height": 900},
                                                device_scale_factor=1, accept_downloads=True)
     page = ctx.new_page()
-    errors = []
+    errors, requests = [], []
     page.on("pageerror", lambda e: errors.append(str(e)))
+    ctx.on("request", lambda r: requests.append((r.method, r.url.split("/")[2] if "://" in r.url else r.url[:20], r.post_data is not None)))
     page.goto(base, wait_until="networkidle")
     check("page loads", page.title().startswith("CaptionKit"), page.title())
     if SHOTS:
@@ -98,6 +99,9 @@ with sync_playwright() as p:
         page.wait_for_timeout(500)
         page.screenshot(path=img("03-quality-report.png"))
     check("no page errors", not errors, "; ".join(errors[:3]))
+    hosts = sorted({h for _, h, _ in requests})
+    sent = [r for r in requests if r[0] != "GET" or r[2]]
+    check("no request carries a body (audio stays local)", not sent, f"hosts contacted: {hosts}; non-GET or body: {sent[:3]}")
     ctx.close()
 
 out = {"run_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "base_url": base if label == "live" else "local http server",
